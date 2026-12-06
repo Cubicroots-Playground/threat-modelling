@@ -1,3 +1,21 @@
 # RemindMe STRIDE
 
 Threat modelling for [RemindMe](https://github.com/CubicrootXYZ/RemindMe) using the STRIDE method.
+
+## Threats
+
+| ID  | Affected Element | Category               | Threat                                                                                                                                           | Mitigation                                                                                         |
+| --- | ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| T01 | Gateway          | Repudiation            | Malicious requests sent through the gateway can not be attributed back.                                                                          | Forward the original IP of any request.                                                            |
+| T02 | Gateway          | Denial of Service      | Large amounts of requests overwhelm the gateway and make it unresponsive.                                                                        | Accepted risk.                                                                                     |
+| T03 | SSO              | Spoofing & Repudiation | The SSO authenticates the wrong users or falsely authenticates a user.                                                                           | Accepted risk.                                                                                     |
+| T04 | SSO              | Elevation of Privilege | The SSO incorrectly allows administrative access to the database.                                                                                | Accepted risk.                                                                                     |
+| T05 | SSO              | Information Disclosure | The SSO lets any request pass without authentication because of misconfiguration or a bypass. Channels, events and external sources are exposed. | Accepted risk.                                                                                     |
+| T06 | PHP My Admin     | Repudiation            | No access and change logs are provided. Malicious activities can not be traced back.                                                             | Accepted risk.                                                                                     |
+| T07 | Daemon           | Spoofing               | The attacker injects malicious data to the Matrix server. Unwanted events are created or existing events deleted.                                | HTTPS and authentication for the connection to the server.                                         |
+| T08 | Daemon           | Tampering              | A matrix user adds, changes or deletes events from a channel it is not part of.                                                                  | Channel based access control.                                                                      |
+| T09 | Daemon           | Repudiation            | Malicious changes to data from the Matrix server can not be traced back.                                                                         | Message log with channel and user names.                                                           |
+| T10 | Daemon           | Repudiation            | Malicious changes to data from iCal sources can not be traced back.                                                                              | Events are linked to the iCal source with foreign keys. Risk is accepted for events being deleted. |
+| T11 | Daemon           | Information Disclosure | Events are send to the wrong Matrix channel.                                                                                                     | Foreign key relation between channel and event.                                                    |
+| T12 | Daemon           | Denial of Service      | The Matrix server provides more messages than the daemon can process.                                                                            | Matrix servers rate limit message creation. Messages are queued and will be processed later on.    |
+| ... |
